@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Auth Page -->
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <a href="index.html">Learn<span>Hub</span></a>
+                </div>
+                <h1 class="auth-title">Create Your Account</h1>
+                <p class="auth-subtitle">Start learning today — it's free</p>
+
+                <div class="auth-message" id="authMessage"></div>
+
+                <form class="auth-form" id="registerForm" novalidate>
+                    <!-- Role Selector -->
+                    <div class="role-selector">
+                        <div class="role-option selected" data-role="student">
+                            <input type="radio" name="role" value="student" checked>
+                            <div class="role-icon">🎓</div>
+                            <div class="role-label">Student</div>
+                            <div class="role-desc">Learn new skills</div>
+                        </div>
+                        <div class="role-option" data-role="instructor">
+                            <input type="radio" name="role" value="instructor">
+                            <div class="role-icon">👨‍🏫</div>
+                            <div class="role-label">Instructor</div>
+                            <div class="role-desc">Create & teach courses</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regFullName" class="form-label">Full Name</label>
+                        <input type="text" id="regFullName" class="form-input" placeholder="John Doe" required autocomplete="name">
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail" class="form-label">Email Address</label>
+                        <input type="email" id="regEmail" class="form-input" placeholder="you@example.com" required autocomplete="email">
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword" class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regPassword" class="form-input" placeholder="Min. 6 characters" required autocomplete="new-password">
+                            <button type="button" class="password-toggle" aria-label="Show password">👁️</button>
+                        </div>
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regConfirmPassword" class="form-input" placeholder="Re-enter your password" required autocomplete="new-password">
+                            <button type="button" class="password-toggle" aria-label="Show password">👁️</button>
+                        </div>
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="regTerms" required>
+                            <span>I agree to the <a href="#" style="color:var(--primary);">Terms of Service</a> and <a href="#" style="color:var(--primary);">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="login.html">Log in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme toggle (floating) -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" 
+            style="position:fixed;top:20px;right:20px;z-index:1000;">🌙</button>
+
+    <script src="data/courses.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

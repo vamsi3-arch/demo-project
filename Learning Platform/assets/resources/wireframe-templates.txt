@@ -1,0 +1,60 @@
+========================================
+Wireframe Templates Guide
+========================================
+
+LOW-FIDELITY WIREFRAME
+Purpose: Quick exploration of layout ideas
+Tools: Paper, Balsamiq, Figma
+Detail: Gray boxes, placeholder text
+Time: Minutes per screen
+
+MID-FIDELITY WIREFRAME
+Purpose: Define structure and content
+Tools: Figma, Sketch, Adobe XD
+Detail: Real content, basic styling
+Time: 30-60 minutes per screen
+
+HIGH-FIDELITY PROTOTYPE
+Purpose: Test interactions and visuals
+Tools: Figma, Adobe XD, ProtoPie
+Detail: Final colors, fonts, images
+Time: Hours per screen
+
+COMMON PAGE TEMPLATES
+
+LANDING PAGE
+[Logo]          [Nav Links]    [CTA Button]
+[    Hero Section with Heading    ]
+[    Subheading + Search/CTA      ]
+[  Feature 1  |  Feature 2  |  Feature 3  ]
+[     Testimonials Carousel     ]
+[         Footer Links          ]
+
+DASHBOARD
+[Sidebar Nav]  [  Stats Cards Row  ]
+[  My Courses  ]  [  Continue Learning  ]
+[  Wishlist    ]  [  Recent Activity    ]
+[  Certificates]  [                    ]
+
+COURSE PAGE
+[  Course Image/Video Hero  ]
+[  Title | Rating | Meta    ]
+[  Description | Curriculum  ]
+[              | Sidebar     ]
+[              | Enroll Btn  ]
+
+FORM PAGE
+[        Header/Title        ]
+[    Label: ____________     ]
+[    Label: ____________     ]
+[    Label: ____________     ]
+[    [    Submit Button   ]  ]
+
+TIPS
+- Start with mobile (320px)
+- Then scale to tablet (768px)
+- Then desktop (1200px+)
+- Use 8px grid system
+- Keep consistent spacing
+
+========================================

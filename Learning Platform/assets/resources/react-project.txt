@@ -1,0 +1,27 @@
+========================================
+React Project Source Code
+========================================
+
+This is a placeholder file. In a real project,
+this would contain a ZIP archive of the project
+source code or a link to a GitHub repository.
+
+For the "Build a Complete Project" lesson in
+the React course, the project would include:
+
+- Complete React application with components
+- Package.json with dependencies
+- README with setup instructions
+- Sample data files
+- CSS/styled-components files
+
+To create your own project bundle:
+1. Navigate to your project folder
+2. zip -r project.zip . -x "node_modules/*"
+3. Place the ZIP in assets/resources/
+
+Or provide a GitHub link for students to clone.
+
+========================================
+LearnHub - Online Learning Platform
+========================================

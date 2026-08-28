@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="index.html" class="navbar-brand" aria-label="LearnHub Home">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 12l8-5 8 5v10l-8 5-8-5V12z" stroke="white" stroke-width="2" fill="none"/><circle cx="16" cy="17" r="3" fill="white"/></svg>
+                Learn<span>Hub</span>
+            </a>
+            <div class="navbar-search">
+                <span class="search-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </span>
+                <input type="text" id="navSearch" placeholder="Search courses..." aria-label="Search courses">
+                <div class="suggestions-dropdown" id="navSuggestions"></div>
+            </div>
+            <div class="navbar-nav">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="student-dashboard.html" class="dashboard-link">Dashboard</a>
+            </div>
+            <div class="navbar-actions">
+                <button class="notification-btn notification-show" id="notificationBtn" aria-label="Notifications">
+                    🔔
+                    <span class="notification-badge hidden" id="notificationBadge">0</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+                <div class="profile-dropdown user-menu">
+                    <button class="profile-dropdown-btn" id="profileDropdownBtn" aria-label="User menu">
+                        <div class="profile-avatar">?</div>
+                        <span class="profile-name" style="font-size:0.875rem;font-weight:500;color:var(--text-primary);"></span>
+                    </button>
+                    <div class="profile-dropdown-menu" id="profileDropdown" role="menu">
+                        <a href="profile.html" role="menuitem">👤 Profile</a>
+                        <a href="student-dashboard.html" role="menuitem">📊 Dashboard</a>
+                        <div class="divider"></div>
+                        <button class="logout-btn" onclick="App.logout()" role="menuitem">🚪 Logout</button>
+                    </div>
+                </div>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="notification-dropdown" id="notificationDropdown">
+            <div class="notification-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="filter-clear" id="markAllReadBtn">Mark all read</button>
+            </div>
+            <div class="notification-dropdown-list" id="notificationList"></div>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html">🏠 Home</a>
+        <a href="courses.html">📚 Courses</a>
+        <a href="student-dashboard.html">📊 Dashboard</a>
+        <a href="profile.html">👤 Profile</a>
+        <button onclick="App.logout()">🚪 Logout</button>
+    </div>
+
+    <!-- Quiz Page -->
+    <div class="quiz-page">
+        <!-- Header -->
+        <div class="quiz-header">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="separator">/</span>
+                <a href="courses.html">Courses</a>
+                <span class="separator">/</span>
+                <span>Quiz</span>
+            </nav>
+            <h1>📝 Course Quiz</h1>
+            <p id="quizCourseName">Loading course...</p>
+            <p id="quizDescription" style="font-size:0.875rem;color:var(--text-tertiary);margin-top:0.25rem;"></p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="quiz-progress-bar">
+            <div class="quiz-progress-info" id="quizProgressInfo">0 of 0 answered</div>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Question Area -->
+        <div class="quiz-card" id="quizQuestionArea">
+            <!-- Rendered by JS -->
+        </div>
+    </div>
+
+    <script src="data/courses.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/search.js"></script>
+
+</body>
+</html>

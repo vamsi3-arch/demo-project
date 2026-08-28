@@ -1,0 +1,53 @@
+========================================
+Design Principles - Notes
+========================================
+
+VISUAL HIERARCHY
+Guide the eye to what matters most.
+- Size (bigger = more important)
+- Color (bright/saturated = attention)
+- Contrast (high contrast = emphasis)
+- Spacing (more space = separation)
+- Position (top-left = first seen)
+
+ALIGNMENT
+Every element should connect to something.
+- Left align for readability
+- Center for headlines
+- Grid systems for consistency
+
+PROXIMITY
+Related items should be grouped together.
+- Navigation links grouped
+- Form fields with labels close
+- Card content padded together
+
+REPETITION
+Consistent use of styles creates unity.
+- Same fonts throughout
+- Same button styles
+- Same color palette
+- Same spacing patterns
+
+CONTRAST
+Make different things look different.
+- Light text on dark backgrounds
+- Large headings, small body text
+- Bold for emphasis, regular for body
+- Color for interactive elements
+
+WHITE SPACE
+Don't fear empty space.
+- Improves readability
+- Creates breathing room
+- Highlights important elements
+- Makes design feel premium
+
+GESTALT PRINCIPLES
+- Proximity
+- Similarity
+- Continuity
+- Closure
+- Figure/Ground
+
+========================================

@@ -1,0 +1,46 @@
+========================================
+Full Stack Dev Environment Setup
+========================================
+
+REQUIRED SOFTWARE
+1. Node.js (LTS) - nodejs.org
+2. VS Code - code.visualstudio.com
+3. Git - git-scm.com
+4. MongoDB - mongodb.com/try (Atlas free tier)
+5. Postman - postman.com
+
+VS CODE EXTENSIONS
+- ES7+ React/Redux/React-Native snippets
+- Prettier - Code formatter
+- ESLint - JavaScript linter
+- Auto Rename Tag
+- GitLens
+- Thunder Client (API testing)
+
+GIT SETUP
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+ssh-keygen -t ed25519
+# Add SSH key to GitHub
+
+MONGODB SETUP (Atlas - Free Cloud)
+1. Create account at mongodb.com/cloud/atlas
+2. Create free cluster
+3. Create database user
+4. Get connection string
+5. Whitelist your IP address
+
+ENVIRONMENT VARIABLES
+Create .env file:
+PORT=5000
+MONGODB_URI=mongodb+srv://...
+JWT_SECRET=your-secret-key
+NODE_ENV=development
+
+VERIFY SETUP
+node --version    # v18+
+npm --version     # 9+
+git --version     # 2.x+
+mongosh --version # 1.x+
+
+========================================

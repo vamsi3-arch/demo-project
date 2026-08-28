@@ -1,0 +1,449 @@
+/* ============================================
+   COURSES.CSS - Courses Listing & Course Details Styles
+   ============================================ */
+
+/* --- Courses Page Layout --- */
+.courses-page-layout {
+    display: flex;
+    gap: 1.5rem;
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-top: var(--navbar-height);
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+/* --- Filters Sidebar --- */
+.courses-filters {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.filter-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 1rem;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.filter-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: color var(--transition);
+}
+
+.filter-option:hover {
+    color: var(--text-primary);
+}
+
+.filter-option input[type="checkbox"],
+.filter-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.filter-option .filter-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    background-color: var(--bg-tertiary);
+    padding: 1px 8px;
+    border-radius: var(--radius-full);
+}
+
+.filter-clear {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+}
+
+.filter-clear:hover {
+    text-decoration: underline;
+}
+
+/* --- Courses Content --- */
+.courses-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.courses-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.courses-result-count {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+
+.courses-result-count strong {
+    color: var(--text-primary);
+}
+
+.courses-sort {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.courses-sort label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.courses-sort select {
+    padding: 8px 32px 8px 12px;
+    font-size: 0.875rem;
+    border-radius: var(--radius-md);
+}
+
+/* Active Filters */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.active-filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.active-filter-tag button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0;
+    display: flex;
+    opacity: 0.7;
+}
+
+.active-filter-tag button:hover {
+    opacity: 1;
+}
+
+/* --- Course Details Page --- */
+.course-details-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: var(--navbar-height);
+}
+
+.course-details-hero {
+    position: relative;
+    height: 320px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.course-details-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.course-details-hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px 30px 24px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+}
+
+.course-details-hero-overlay .badge {
+    margin-bottom: 0.5rem;
+}
+
+.course-details-hero-overlay h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.course-details-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.course-details-meta .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+
+.course-details-meta .meta-item .meta-icon {
+    color: var(--primary);
+    font-size: 1.125rem;
+}
+
+.course-details-meta .rating-stars {
+    color: var(--accent);
+}
+
+.course-details-meta .rating-value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Description */
+.course-description {
+    margin-bottom: 2rem;
+}
+
+.course-description h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.course-description p {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* What You Learn */
+.learn-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.learn-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+
+.learn-item .check-icon {
+    color: var(--success);
+    font-size: 1.125rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Curriculum */
+.curriculum-section {
+    margin-bottom: 2rem;
+}
+
+.curriculum-section h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.curriculum-info {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+    margin-bottom: 1rem;
+}
+
+.curriculum-list {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.curriculum-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.curriculum-item:last-child {
+    border-bottom: none;
+}
+
+.curriculum-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.curriculum-item.completed .lesson-status {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background-color: var(--success);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.curriculum-item.current .lesson-status {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.curriculum-item.locked .lesson-status {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.625rem;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.curriculum-item .lesson-info {
+    flex: 1;
+}
+
+.curriculum-item .lesson-info h4 {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.curriculum-item .lesson-info span {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+}
+
+.curriculum-item .lesson-duration {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+}
+
+/* --- Course Details Sidebar --- */
+.course-sidebar-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    position: sticky;
+    top: calc(var(--navbar-height) + 30px);
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.course-sidebar-price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+}
+
+.course-sidebar-price .original-price {
+    font-size: 1.125rem;
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+    font-weight: 400;
+    margin-left: 0.5rem;
+}
+
+.course-sidebar-features {
+    margin: 1.25rem 0;
+}
+
+.sidebar-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.sidebar-feature .feature-check {
+    color: var(--success);
+    font-size: 1rem;
+}
+
+/* --- Mobile Filter Toggle --- */
+.mobile-filter-toggle {
+    display: none;
+}
+
+/* --- Courses page no-results --- */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.no-results-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+}
+
+.no-results h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.no-results p {
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+}

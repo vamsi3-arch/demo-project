@@ -1,0 +1,77 @@
+========================================
+HTML Cheat Sheet
+========================================
+
+DOCUMENT STRUCTURE
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Page Title</title>
+</head>
+<body>
+  <!-- Content here -->
+</body>
+</html>
+
+HEADINGS
+<h1>Heading 1</h1>  (largest)
+<h2>Heading 2</h2>
+...
+<h6>Heading 6</h6>  (smallest)
+
+TEXT
+<p>Paragraph</p>
+<strong>Bold</strong>
+<em>Italic</em>
+<br>  (line break)
+<hr>  (horizontal rule)
+
+LINKS & IMAGES
+<a href="url">Link text</a>
+<a href="url" target="_blank">Open in new tab</a>
+<img src="image.jpg" alt="Description">
+
+LISTS
+<ul>
+  <li>Unordered item</li>
+</ul>
+
+<ol>
+  <li>Ordered item</li>
+</ol>
+
+TABLES
+<table>
+  <tr>
+    <th>Header</th>
+  </tr>
+  <tr>
+    <td>Data</td>
+  </tr>
+</table>
+
+FORMS
+<form action="/submit" method="post">
+  <input type="text" name="name" placeholder="Name">
+  <input type="email" name="email">
+  <input type="password" name="password">
+  <textarea name="message"></textarea>
+  <select name="option">
+    <option value="1">Option 1</option>
+  </select>
+  <input type="checkbox" name="agree">
+  <input type="radio" name="gender" value="male">
+  <button type="submit">Submit</button>
+</form>
+
+SEMANTIC ELEMENTS
+<header> - Page header
+<nav> - Navigation
+<main> - Main content
+<section> - Section
+<article> - Article
+<aside> - Sidebar
+<footer> - Page footer
+
+========================================

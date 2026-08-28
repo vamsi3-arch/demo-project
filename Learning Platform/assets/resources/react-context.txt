@@ -1,0 +1,56 @@
+========================================
+React Context API Guide
+========================================
+
+WHAT IS CONTEXT?
+Context provides a way to pass data through the component tree
+without having to pass props down manually at every level.
+
+CREATING CONTEXT
+const ThemeContext = createContext('light');
+
+PROVIDER
+function App() {
+  const [theme, setTheme] = useState('light');
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      <Navbar />
+      <Main />
+    </ThemeContext.Provider>
+  );
+}
+
+CONSUMING WITH useContext
+function Button() {
+  const { theme, setTheme } = useContext(ThemeContext);
+  return (
+    <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+      Current: {theme}
+    </button>
+  );
+}
+
+CONSUMING WITH Consumer (alternative)
+function Button() {
+  return (
+    <ThemeContext.Consumer>
+      {({ theme, setTheme }) => (
+        <button onClick={() => setTheme('dark')}>{theme}</button>
+      )}
+    </ThemeContext.Consumer>
+  );
+}
+
+USE CASES
+- Theme (dark/light mode)
+- Authentication state
+- Language/locale
+- User preferences
+- Global settings
+
+WHEN TO USE
+- When data is needed by many components
+- When prop drilling becomes tedious
+- NOT for frequently changing data (use Redux/Zustand instead)
+
+========================================

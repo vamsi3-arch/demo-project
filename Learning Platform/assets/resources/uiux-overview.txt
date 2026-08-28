@@ -1,0 +1,42 @@
+========================================
+UI/UX Design - Overview
+========================================
+
+UI vs UX
+UI (User Interface) - How it looks
+UX (User Experience) - How it works
+
+DESIGN PROCESS
+1. Research - Understand users and problem
+2. Ideation - Brainstorm solutions
+3. Wireframing - Low-fidelity layouts
+4. Prototyping - Interactive mockups
+5. Testing - Validate with users
+6. Iteration - Improve based on feedback
+7. Handoff - Deliver to developers
+
+KEY PRINCIPLES
+- User-centered design
+- Consistency
+- Hierarchy
+- Feedback
+- Accessibility
+- Simplicity
+
+TOOLS
+Figma        - Design & prototyping (free)
+Adobe XD     - Design & prototyping
+Sketch       - Mac only design tool
+Balsamiq     - Wireframing
+Miro         - Whiteboarding
+FigJam       - Collaborative whiteboard
+
+MEASURING SUCCESS
+- User satisfaction scores
+- Task completion rates
+- Time on task
+- Error rates
+- Conversion rates
+- Retention rates
+
+========================================

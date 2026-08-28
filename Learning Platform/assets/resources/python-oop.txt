@@ -1,0 +1,61 @@
+========================================
+Python OOP - Notes
+========================================
+
+CLASS DEFINITION
+class Dog:
+    species = "Canine"  # Class attribute
+
+    def __init__(self, name, age):
+        self.name = name    # Instance attribute
+        self.age = age
+
+    def bark(self):
+        return f"{self.name} says Woof!"
+
+    def __str__(self):
+        return f"{self.name}, {self.age} years old"
+
+# Usage
+dog = Dog("Rex", 5)
+print(dog.bark())
+
+INHERITANCE
+class Puppy(Dog):
+    def __init__(self, name, age, trick):
+        super().__init__(name, age)
+        self.trick = trick
+
+    def show_trick(self):
+        return f"{self.name} does {self.trick}!"
+
+ENCAPSULATION
+class BankAccount:
+    def __init__(self, balance=0):
+        self.__balance = balance  # Private
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+POLYMORPHISM
+class Cat:
+    def speak(self): return "Meow"
+class Dog:
+    def speak(self): return "Woof"
+
+for animal in [Cat(), Dog()]:
+    print(animal.speak())
+
+SPECIAL METHODS
+__init__  - Constructor
+__str__   - String representation
+__repr__  - Developer representation
+__len__   - len() support
+__eq__    - == operator
+__lt__    - < operator
+__add__   - + operator
+
+========================================

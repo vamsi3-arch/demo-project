@@ -1,0 +1,52 @@
+========================================
+Responsive Design Guide
+========================================
+
+MOBILE-FIRST APPROACH
+Start with mobile styles, then add breakpoints for larger screens.
+
+MEDIA QUERIES
+/* Small phones */
+@media (min-width: 480px) { }
+
+/* Tablets */
+@media (min-width: 768px) { }
+
+/* Laptops */
+@media (min-width: 1024px) { }
+
+/* Desktops */
+@media (min-width: 1200px) { }
+
+RESPONSIVE UNITS
+%      - Percentage of parent
+vw/vh  - Percentage of viewport
+em     - Relative to font size
+rem    - Relative to root font size
+fr     - Fraction of available space (Grid)
+
+RESPONSIVE IMAGES
+<img srcset="small.jpg 480w, medium.jpg 768w, large.jpg 1200w"
+     sizes="(max-width: 768px) 100vw, 50vw"
+     src="medium.jpg" alt="...">
+
+<picture>
+  <source media="(max-width: 768px)" srcset="mobile.jpg">
+  <source media="(min-width: 769px)" srcset="desktop.jpg">
+  <img src="desktop.jpg" alt="...">
+</picture>
+
+RESPONSIVE TYPOGRAPHY
+html { font-size: 16px; }
+@media (min-width: 768px) { html { font-size: 18px; } }
+h1 { font-size: 2rem; }
+@media (min-width: 768px) { h1 { font-size: 2.5rem; } }
+
+TIPS
+- Use max-width instead of width
+- Use flexbox/grid for layouts
+- Test on real devices
+- Use browser DevTools for testing
+- Hide non-essential content on mobile
+
+========================================

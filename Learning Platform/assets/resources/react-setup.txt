@@ -1,0 +1,46 @@
+========================================
+React.js Setup Guide
+========================================
+
+PREREQUISITES
+- Node.js (v16+) installed
+- npm or yarn
+
+CREATE REACT APP
+npx create-react-app my-app
+cd my-app
+npm start
+
+VITE (Recommended - Faster)
+npm create vite@latest my-app -- --template react
+cd my-app
+npm install
+npm run dev
+
+PROJECT STRUCTURE
+my-app/
+  src/
+    App.js          - Main component
+    App.css         - Main styles
+    index.js        - Entry point
+    components/     - Reusable components
+    pages/          - Page components
+    utils/          - Helper functions
+    assets/         - Images, etc.
+  public/
+    index.html      - HTML template
+
+YOUR FIRST COMPONENT
+function Hello() {
+  return <h1>Hello, React!</h1>;
+}
+export default Hello;
+
+JSX RULES
+- Return single root element
+- Use className instead of class
+- Use camelCase for attributes
+- Use {} for JavaScript expressions
+- Self-closing tags: <img />, <br />
+
+========================================

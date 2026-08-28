@@ -1,0 +1,53 @@
+========================================
+JavaScript Events Reference
+========================================
+
+MOUSE EVENTS
+click        - Clicked
+dblclick     - Double clicked
+mousedown    - Button pressed
+mouseup      - Button released
+mousemove    - Mouse moved
+mouseenter   - Mouse entered element
+mouseleave   - Mouse left element
+mouseover    - Mouse over element (bubbles)
+mouseout     - Mouse out (bubbles)
+
+KEYBOARD EVENTS
+keydown      - Key pressed
+keyup        - Key released
+keypress     - Key typed (deprecated, use keydown)
+
+FORM EVENTS
+submit       - Form submitted
+change       - Value changed
+input        - Value changing (real-time)
+focus        - Element focused
+blur         - Element lost focus
+invalid      - Validation failed
+
+ADDING EVENT LISTENERS
+element.addEventListener('click', function(e) {
+  console.log('Clicked!', e.target);
+});
+
+REMOVING
+const handler = () => { };
+element.addEventListener('click', handler);
+element.removeEventListener('click', handler);
+
+EVENT OBJECT PROPERTIES
+e.target       - Element that triggered
+e.currentTarget - Element with listener
+e.type         - Event type name
+e.preventDefault() - Stop default action
+e.stopPropagation() - Stop bubbling
+
+DELEGATION (for dynamic elements)
+document.addEventListener('click', (e) => {
+  if (e.target.matches('.my-button')) {
+    // Handle click
+  }
+});
+
+========================================

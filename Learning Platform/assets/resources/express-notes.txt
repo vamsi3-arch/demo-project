@@ -1,0 +1,54 @@
+========================================
+Express.js - Notes
+========================================
+
+SETUP
+npm init -y
+npm install express
+
+BASIC SERVER
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send('Hello World!');
+});
+
+app.listen(3000, () => console.log('Server on port 3000'));
+
+MIDDLEWARE
+app.use(express.json());           // Parse JSON
+app.use(express.urlencoded({extended: true}));
+app.use(express.static('public')); // Static files
+app.use(logger);                  // Custom middleware
+
+function logger(req, res, next) {
+  console.log(`${req.method} ${req.url}`);
+  next();
+}
+
+ROUTES
+app.get('/users', (req, res) => {});
+app.post('/users', (req, res) => {});
+app.put('/users/:id', (req, res) => {});
+app.delete('/users/:id', (req, res) => {});
+
+ROUTE PARAMETERS
+app.get('/users/:id', (req, res) => {
+  const userId = req.params.id;
+  res.json({ id: userId });
+});
+
+QUERY PARAMETERS
+app.get('/search', (req, res) => {
+  const q = req.query.q;
+  res.json({ query: q });
+});
+
+ERROR HANDLING
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Something broke!');
+});
+
+========================================

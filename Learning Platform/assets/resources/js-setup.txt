@@ -1,0 +1,42 @@
+========================================
+JavaScript Setup Guide
+========================================
+
+RUNNING JAVASCRIPT
+1. In browser console (F12)
+2. Internal: <script> console.log("Hello"); </script>
+3. External: <script src="script.js"></script>
+
+DEVELOPMENT TOOLS
+- Browser Console (F12 → Console)
+- VS Code with Live Server extension
+- Node.js for server-side JS
+
+YOUR FIRST JAVASCRIPT
+console.log("Hello, World!");
+
+// Variables
+let name = "John";
+const age = 25;
+
+// Functions
+function greet(person) {
+  return "Hello, " + person + "!";
+}
+console.log(greet(name));
+
+// Arrow functions (ES6)
+const greet2 = (person) => `Hello, ${person}!`;
+
+// DOM Manipulation
+document.getElementById("myId").textContent = "New text";
+document.querySelector(".myClass").style.color = "red";
+
+BEST PRACTICES
+- Use const by default, let when needed
+- Never use var (hoisting issues)
+- Always use semicolons
+- Use meaningful variable names
+- Comment your code
+
+========================================

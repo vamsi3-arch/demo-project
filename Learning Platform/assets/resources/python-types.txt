@@ -1,0 +1,58 @@
+========================================
+Python Data Types - Notes
+========================================
+
+NUMBERS
+int     - 42, -7, 0
+float   - 3.14, -0.5, 2.0
+complex - 3 + 4j
+
+STRING
+name = "Hello"
+name = 'World'
+multi = """Line 1
+Line 2"""
+
+STRING METHODS
+.upper() .lower() .strip() .split() .join()
+.replace() .find() .count() .format() f-strings
+
+BOOLEAN
+True / False
+
+LIST (mutable)
+nums = [1, 2, 3]
+nums.append(4)
+nums.pop()
+nums.insert(0, 0)
+nums.sort()
+nums.reverse()
+
+TUPLE (immutable)
+point = (10, 20)
+
+DICTIONARY
+person = {"name": "John", "age": 25}
+person["email"] = "john@example.com"
+person.get("name")
+person.keys()
+person.values()
+person.items()
+
+SET (unique, unordered)
+unique = {1, 2, 3, 2}  # {1, 2, 3}
+unique.add(4)
+unique.remove(1)
+
+TYPE CHECKING
+type(42)        # <class 'int'>
+isinstance(42, int)  # True
+
+TYPE CONVERSION
+int("42")
+float("3.14")
+str(42)
+list((1, 2, 3))
+tuple([1, 2, 3])
+
+========================================

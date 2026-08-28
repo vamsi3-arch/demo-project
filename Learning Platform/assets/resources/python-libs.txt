@@ -1,0 +1,53 @@
+========================================
+Popular Python Libraries
+========================================
+
+WEB DEVELOPMENT
+Flask       - Lightweight web framework
+Django      - Full-featured web framework
+FastAPI     - Modern async web framework
+
+DATA SCIENCE
+NumPy       - Numerical computing
+Pandas      - Data manipulation
+Matplotlib  - Data visualization
+Seaborn     - Statistical visualization
+
+MACHINE LEARNING
+Scikit-learn - ML algorithms
+TensorFlow   - Deep learning
+PyTorch      - Deep learning
+
+WEB SCRAPING
+Requests     - HTTP requests
+BeautifulSoup - HTML parsing
+Selenium     - Browser automation
+
+AUTOMATION
+Selenium     - Web automation
+PyAutoGUI    - Desktop automation
+
+TESTING
+pytest       - Testing framework
+unittest     - Built-in testing
+
+UTILITIES
+os           - Operating system
+json         - JSON handling
+datetime     - Date/time
+re           - Regular expressions
+pathlib      - File paths
+csv          - CSV files
+
+INSTALLATION
+pip install flask pandas numpy matplotlib
+pip install scikit-learn requests selenium
+pip install pytest beautifulsoup4
+
+VIRTUAL ENVIRONMENT
+python -m venv myproject
+source myproject/bin/activate  # Mac/Linux
+myproject\Scripts\activate     # Windows
+pip install -r requirements.txt
+
+========================================

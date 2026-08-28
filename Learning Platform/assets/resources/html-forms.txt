@@ -1,0 +1,55 @@
+========================================
+HTML Forms - Reference Guide
+========================================
+
+INPUT TYPES
+text      - Single line text
+email     - Email validation
+password  - Hidden text
+number    - Numeric input
+tel       - Phone number
+url       - URL validation
+date      - Date picker
+time      - Time picker
+color     - Color picker
+file      - File upload
+checkbox  - Multiple selection
+radio     - Single selection
+range     - Slider
+search    - Search field
+hidden    - Hidden data
+
+FORM ATTRIBUTES
+action     - URL to send data to
+method     - GET or POST
+enctype    - Encoding type (for file upload: multipart/form-data)
+novalidate - Disable browser validation
+autocomplete - On/Off autocomplete
+
+INPUT ATTRIBUTES
+name       - Field name (required for submission)
+value      - Default value
+placeholder- Hint text
+required   - Must be filled
+disabled   - Cannot interact
+readonly   - Can see but not edit
+maxlength  - Max characters
+min/max    - Number range
+pattern    - Regex pattern
+autofocus  - Auto focus on load
+
+EXAMPLE FORM
+<form action="/api/contact" method="POST">
+  <label for="name">Name:</label>
+  <input type="text" id="name" name="name" required>
+  
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" required>
+  
+  <label for="message">Message:</label>
+  <textarea id="message" name="message" rows="5"></textarea>
+  
+  <button type="submit">Send</button>
+</form>
+
+========================================

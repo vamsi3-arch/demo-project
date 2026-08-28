@@ -1,0 +1,58 @@
+========================================
+React Hooks Cheat Sheet
+========================================
+
+useState
+const [count, setCount] = useState(0);
+setCount(count + 1);
+setCount(prev => prev + 1);
+
+useEffect
+// Runs on every render
+useEffect(() => { console.log('render'); });
+
+// Runs once (on mount)
+useEffect(() => { console.log('mount'); }, []);
+
+// Runs when dependencies change
+useEffect(() => {
+  console.log('count changed:', count);
+  return () => console.log('cleanup');
+}, [count]);
+
+useRef
+const inputRef = useRef(null);
+inputRef.current.focus();
+
+useContext
+const theme = useContext(ThemeContext);
+
+useReducer
+const [state, dispatch] = useReducer(reducer, initialState);
+
+useMemo
+const value = useMemo(() => expensiveCalc(a, b), [a, b]);
+
+useCallback
+const handleClick = useCallback(() => {
+  doSomething(id);
+}, [id]);
+
+CUSTOM HOOKS
+function useLocalStorage(key, initial) {
+  const [value, setValue] = useState(() => {
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : initial;
+  });
+  useEffect(() => {
+    localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+  return [value, setValue];
+}
+
+RULES OF HOOKS
+1. Only call at the top level
+2. Only call from React functions
+3. Don't call inside loops, conditions, or nested functions
+
+========================================

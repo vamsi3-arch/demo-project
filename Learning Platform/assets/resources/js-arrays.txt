@@ -1,0 +1,42 @@
+========================================
+JavaScript Array Methods Cheat Sheet
+========================================
+
+ADD/REMOVE
+push(item)        - Add to end
+pop()             - Remove from end
+unshift(item)     - Add to beginning
+shift()           - Remove from beginning
+splice(start, deleteCount, ...items) - Add/remove at index
+
+ITERATE
+forEach((item, index) => {})   - Execute for each
+map((item) => {})              - Transform, return new array
+filter((item) => {})           - Filter, return matching
+find((item) => {})             - Return first match
+findIndex((item) => {})        - Return index of first match
+some((item) => {})             - Return true if any match
+every((item) => {})            - Return true if all match
+
+TRANSFORM
+reduce((acc, item) => {}, initial) - Accumulate
+flat()                            - Flatten nested arrays
+flatMap((item) => {})             - Map then flatten
+
+SORT/SEARCH
+sort((a, b) => a - b)    - Sort numbers
+sort((a, b) => a.localeCompare(b)) - Sort strings
+includes(item)           - Check if exists
+indexOf(item)            - Get first index
+lastIndexOf(item)        - Get last index
+
+SLICE/CONCAT
+slice(start, end)        - Copy portion (doesn't modify)
+concat(arr2)             - Merge arrays
+
+STATIC
+Array.isArray(val)       - Check if array
+Array.from("hello")      - Create from iterable
+Array.of(1, 2, 3)        - Create from arguments
+
+========================================

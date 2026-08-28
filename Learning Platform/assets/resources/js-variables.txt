@@ -1,0 +1,45 @@
+========================================
+JavaScript Variables & Data Types
+========================================
+
+DECLARING VARIABLES
+let    - Can be reassigned
+const  - Cannot be reassigned
+var    - Old way, avoid (function-scoped, hoisted)
+
+PRIMITIVE DATA TYPES
+String   - "Hello" or 'Hello' or `Hello ${name}`
+Number   - 42, 3.14, NaN, Infinity
+Boolean  - true or false
+Undefined - let x; (declared but no value)
+Null     - let x = null; (intentionally empty)
+Symbol   - let s = Symbol("id");
+BigInt   - let n = 9007199254740991n;
+
+REFERENCE TYPES
+Object    - { key: "value" }
+Array     - [1, 2, 3]
+Function  - function() {}
+Date      - new Date()
+RegExp    - /pattern/
+
+TYPE CHECKING
+typeof "hello"     // "string"
+typeof 42          // "number"
+typeof true        // "boolean"
+typeof undefined   // "undefined"
+typeof null        // "object" (known JS quirk!)
+typeof []          // "object"
+typeof {}          // "object"
+Array.isArray([])  // true
+
+TYPE CONVERSION
+Number("42")       // 42
+String(42)         // "42"
+Boolean(0)         // false
+Boolean("")        // false
+Boolean("hello")   // true
+parseInt("42px")   // 42
+parseFloat("3.14") // 3.14
+
+========================================

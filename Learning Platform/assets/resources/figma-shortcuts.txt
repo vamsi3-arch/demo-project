@@ -1,0 +1,64 @@
+========================================
+Figma Keyboard Shortcuts
+========================================
+
+GENERAL
+Ctrl+Z          Undo
+Ctrl+Shift+Z    Redo
+Ctrl+C          Copy
+Ctrl+V          Paste
+Ctrl+Shift+V    Paste over selection
+Ctrl+A          Select all
+Ctrl+D          Duplicate
+Ctrl+G          Group
+Ctrl+Shift+G    Ungroup
+Ctrl+Shift+L    Lock layer
+
+TOOLS
+V               Move
+F               Frame
+T               Text
+R               Rectangle
+O               Ellipse
+L               Line
+P               Pen
+H               Hand (pan)
+Z               Zoom
+
+TEXT
+Ctrl+B          Bold
+Ctrl+I          Italic
+Ctrl+U          Underline
+Ctrl+Shift+L    Left align
+Ctrl+Shift+C    Center align
+Ctrl+Shift+R    Right align
+
+ALIGNMENT
+Ctrl+Alt+T      Align top
+Ctrl+Alt+B      Align bottom
+Ctrl+Alt+L      Align left
+Ctrl+Alt+R      Align right
+Ctrl+Alt+H      Align horizontal center
+Ctrl+Alt+V      Align vertical center
+
+SPACING
+Ctrl+Alt+→      Space horizontally
+Ctrl+Alt+↓      Space vertically
+
+VIEW
+Ctrl+=          Zoom in
+Ctrl+-          Zoom out
+Ctrl+0          Zoom to fit
+Ctrl+\          Toggle left panel
+Ctrl+/          Toggle right panel
+Ctrl+Shift+\    Toggle layers panel
+
+COMPONENTS
+Ctrl+Alt+K      Create component
+Ctrl+Alt+B      Create component set
+
+SHAPES
+Shift+Drag      Constrain proportions
+Alt+Drag        Duplicate while dragging
+
+========================================

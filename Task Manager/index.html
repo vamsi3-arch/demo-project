@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>TaskFlow</h1>
+<p>Professional Task Management Dashboard</p>
+</div>
+
+<div class="cards">
+<div class="card">
+<p>Total Tasks</p>
+<h2 id="total">0</h2>
+</div>
+
+<div class="card">
+<p>Completed</p>
+<h2 id="completed">0</h2>
+</div>
+
+<div class="card">
+<p>Pending</p>
+<h2 id="pending">0</h2>
+</div>
+
+<div class="card">
+<p>Progress</p>
+<h2 id="progressText">0%</h2>
+</div>
+</div>
+
+<div class="main">
+
+<div class="box">
+<h3>Add New Task</h3>
+
+<input type="text" id="taskName" placeholder="Task Name">
+
+<select id="priority">
+<option>High Priority</option>
+<option>Medium Priority</option>
+<option>Low Priority</option>
+</select>
+
+<input type="date" id="dueDate">
+
+<button onclick="addTask()">Add Task</button>
+
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+</div>
+
+<div class="box">
+<h3>Task List</h3>
+<div id="taskList"></div>
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

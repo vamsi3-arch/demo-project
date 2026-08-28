@@ -1,0 +1,58 @@
+========================================
+Deployment Checklist
+========================================
+
+PRE-DEPLOYMENT
+✓ Remove console.log statements
+✓ Set NODE_ENV=production
+✓ Update all dependencies (npm audit)
+✓ Test all features thoroughly
+✓ Minify frontend assets
+✓ Optimize images
+✓ Set up environment variables on server
+✓ Configure CORS properly
+✓ Enable HTTPS/SSL
+✓ Set up database backups
+
+FRONTEND DEPLOYMENT
+Vercel: vercel.com
+  - Connect GitHub repo
+  - Auto-deploys on push
+  - Free tier available
+
+Netlify: netlify.com
+  - Drag & drop or Git connect
+  - Free tier available
+
+GitHub Pages:
+  - Free for static sites
+  - Push to gh-pages branch
+
+BACKEND DEPLOYMENT
+Railway: railway.app
+  - Easy Node.js deployment
+  - Free tier available
+
+Render: render.com
+  - Auto-deploy from Git
+  - Free tier available
+
+AWS EC2 / DigitalOcean:
+  - Full server control
+  - Requires more setup
+
+ENVIRONMENT VARIABLES (set on hosting platform)
+MONGODB_URI=your_connection_string
+JWT_SECRET=your_production_secret
+CLIENT_URL=your_frontend_url
+PORT=5000
+
+POST-DEPLOYMENT
+✓ Test live site
+✓ Check error logs
+✓ Set up monitoring
+✓ Configure domain/DNS
+✓ Set up CI/CD pipeline
+✓ Document deployment process
+
+========================================

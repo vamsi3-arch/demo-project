@@ -1,0 +1,46 @@
+========================================
+Full Stack Web Development Roadmap
+========================================
+
+PHASE 1: FRONTEND FUNDAMENTALS (Weeks 1-4)
+✓ HTML5 & Semantic HTML
+✓ CSS3 (Flexbox, Grid, Animations)
+✓ JavaScript (ES6+)
+✓ Responsive Design
+✓ Version Control (Git)
+
+PHASE 2: FRONTEND FRAMEWORK (Weeks 5-8)
+✓ React.js (or Vue/Angular)
+✓ Component Architecture
+✓ State Management
+✓ Routing
+✓ API Integration
+
+PHASE 3: BACKEND FUNDAMENTALS (Weeks 9-12)
+✓ Node.js & Express.js
+✓ REST API Design
+✓ Middleware & Error Handling
+✓ Authentication (JWT)
+✓ File Uploads
+
+PHASE 4: DATABASES (Weeks 13-14)
+✓ MongoDB (NoSQL)
+✓ Mongoose ODM
+✓ Data Modeling
+✓ CRUD Operations
+✓ Database Security
+
+PHASE 5: ADVANCED TOPICS (Weeks 15-16)
+✓ Testing (Jest, React Testing Library)
+✓ Deployment (Railway, Vercel, AWS)
+✓ Performance Optimization
+✓ Security Best Practices
+
+TOOLS TO LEARN
+- VS Code
+- Git & GitHub
+- Postman
+- MongoDB Compass
+- Chrome DevTools
+
+========================================

@@ -1,0 +1,50 @@
+========================================
+MongoDB Cheat Sheet
+========================================
+
+DATABASE OPERATIONS
+show dbs                  # List databases
+use mydb                 # Switch/create database
+db.dropDatabase()         # Delete database
+
+COLLECTION OPERATIONS
+show collections          # List collections
+db.createCollection("users")
+db.users.drop()           # Delete collection
+
+CREATE (INSERT)
+db.users.insertOne({name: "John", age: 25})
+db.users.insertMany([
+  {name: "Jane", age: 30},
+  {name: "Bob", age: 35}
+])
+
+READ (FIND)
+db.users.find()                    # All documents
+db.users.find({age: 25})           # With filter
+db.users.findOne({name: "John"})   # First match
+db.users.find().pretty()           # Formatted output
+db.users.find().limit(10)          # Limit results
+db.users.find().sort({age: 1})     # Sort (1=asc, -1=desc)
+db.users.find().countDocuments()   # Count
+
+UPDATE
+db.users.updateOne(
+  {name: "John"},
+  {$set: {age: 26}}
+)
+db.users.updateMany(
+  {age: {$lt: 25}},
+  {$set: {status: "young"}}
+)
+
+DELETE
+db.users.deleteOne({name: "John"})
+db.users.deleteMany({status: "inactive"})
+
+OPERATORS
+ $eq, $ne, $gt, $gte, $lt, $lte
+ $in, $nin, $and, $or, $not
+ $exists, $regex
+
+========================================
