@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnSphere Admin Dashboard - manage courses, users, and track platform analytics.">
+  <title>Admin Dashboard - LearnSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dark.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon">L</span>
+          LearnSphere
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="active" data-admin-tab="a-overview"><span class="nav-icon">&#9632;</span> Overview</a>
+        <a href="#" data-admin-tab="a-users"><span class="nav-icon">&#128101;</span> Users</a>
+        <a href="#" data-admin-tab="a-courses"><span class="nav-icon">&#128218;</span> Courses</a>
+        <a href="#" data-admin-tab="a-revenue"><span class="nav-icon">&#128176;</span> Revenue</a>
+        <a href="#" data-admin-tab="a-activity"><span class="nav-icon">&#128340;</span> Activity</a>
+        <div style="margin-top: auto; padding: var(--space-xl); border-top: 1px solid rgba(255,255,255,0.08); margin-top: var(--space-2xl);">
+          <a href="index.html"><span class="nav-icon">&#8962;</span> Back to Site</a>
+          <a href="#" onclick="event.preventDefault(); Storage.logout(); Toast.show('Logged Out','','info'); setTimeout(()=>location.href='login.html',800);"><span class="nav-icon">&#9211;</span> Log Out</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-2xl); flex-wrap: wrap; gap: var(--space-md);">
+        <div>
+          <h1 style="font-size: 1.6rem;">Admin Dashboard</h1>
+          <p style="font-size: 0.9rem; color: var(--text-tertiary);">Welcome back, Admin. Here's what's happening today.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap: var(--space-md);">
+          <button class="theme-toggle" aria-label="Toggle theme">&#9790;</button>
+          <button class="btn btn-icon" style="position:relative;" onclick="Toast.show('Notifications','You have 3 unread notifications.','info')" data-tooltip="Notifications">
+            &#128276;
+            <span style="position:absolute; top:4px; right:4px; width:8px; height:8px; background:var(--danger); border-radius:50; border:2px solid var(--bg-primary); border-radius:50%;"></span>
+          </button>
+          <!-- Mobile sidebar toggle -->
+          <button class="btn btn-secondary btn-sm" id="sidebar-toggle" style="display:none;" onclick="document.getElementById('admin-sidebar').classList.toggle('open')">&#9776; Menu</button>
+        </div>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="admin-tab-content active" id="a-overview">
+        <div class="analytics-grid">
+          <div class="analytics-card glass-card">
+            <div class="card-header">
+              <span class="label">Total Users</span>
+              <div class="icon" style="background: var(--primary-50); color: var(--primary-500);">&#128101;</div>
+            </div>
+            <div class="value">52,847</div>
+            <div class="change positive">&#9650; 12.5% from last month</div>
+          </div>
+          <div class="analytics-card glass-card">
+            <div class="card-header">
+              <span class="label">Active Courses</span>
+              <div class="icon" style="background: var(--success-light); color: var(--success);">&#128218;</div>
+            </div>
+            <div class="value">486</div>
+            <div class="change positive">&#9650; 8 new this week</div>
+          </div>
+          <div class="analytics-card glass-card">
+            <div class="card-header">
+              <span class="label">Revenue (MTD)</span>
+              <div class="icon" style="background: var(--warning-light); color: var(--warning);">&#128176;</div>
+            </div>
+            <div class="value">$84,320</div>
+            <div class="change positive">&#9650; 23.1% from last month</div>
+          </div>
+          <div class="analytics-card glass-card">
+            <div class="card-header">
+              <span class="label">Completion Rate</span>
+              <div class="icon" style="background: var(--secondary-50); color: var(--secondary-500);">&#127942;</div>
+            </div>
+            <div class="value">73.2%</div>
+            <div class="change negative">&#9660; 2.1% from last month</div>
+          </div>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div class="glass-card mb-3">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-xl);">
+            <h3>Monthly Revenue</h3>
+            <span class="badge badge-primary">Last 12 months</span>
+          </div>
+          <div class="css-chart" id="revenue-chart" style="height: 220px; padding-bottom: 30px;">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <!-- Recent Activity Preview -->
+        <div class="glass-card">
+          <h3 style="margin-bottom: var(--space-lg);">Recent Activity</h3>
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm);" id="recent-activity-preview">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div class="admin-tab-content" id="a-users">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-xl); flex-wrap: wrap; gap: var(--space-md);">
+          <h3>User Management</h3>
+          <div class="search-wrapper" style="max-width:300px; margin:0;">
+            <span class="search-icon">&#128269;</span>
+            <input class="search-input" type="text" placeholder="Search users..." style="padding: 10px 14px 10px 40px; font-size: 0.9rem;" id="user-search">
+          </div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Role</th>
+                <th>Courses</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <!-- Generated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Courses Tab -->
+      <div class="admin-tab-content" id="a-courses">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-xl); flex-wrap: wrap; gap: var(--space-md);">
+          <h3>Course Management</h3>
+          <button class="btn btn-primary btn-sm" onclick="Toast.show('Add Course','Course creation form coming soon.','info')">+ Add Course</button>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Category</th>
+                <th>Students</th>
+                <th>Rating</th>
+                <th>Revenue</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="courses-table-body">
+              <!-- Generated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Revenue Tab -->
+      <div class="admin-tab-content" id="a-revenue">
+        <div class="analytics-grid mb-3">
+          <div class="analytics-card glass-card">
+            <div class="card-header"><span class="label">Today</span><div class="icon" style="background:var(--primary-50);color:var(--primary-500);">&#128197;</div></div>
+            <div class="value">$2,847</div>
+            <div class="change positive">&#9650; 15% vs yesterday</div>
+          </div>
+          <div class="analytics-card glass-card">
+            <div class="card-header"><span class="label">This Week</span><div class="icon" style="background:var(--success-light);color:var(--success);">&#128200;</div></div>
+            <div class="value">$18,450</div>
+            <div class="change positive">&#9650; 8% vs last week</div>
+          </div>
+          <div class="analytics-card glass-card">
+            <div class="card-header"><span class="label">This Month</span><div class="icon" style="background:var(--warning-light);color:var(--warning);">&#128176;</div></div>
+            <div class="value">$84,320</div>
+            <div class="change positive">&#9650; 23% vs last month</div>
+          </div>
+          <div class="analytics-card glass-card">
+            <div class="card-header"><span class="label">This Year</span><div class="icon" style="background:var(--secondary-50);color:var(--secondary-500);">&#127919;</div></div>
+            <div class="value">$892,100</div>
+            <div class="change positive">&#9650; 45% vs last year</div>
+          </div>
+        </div>
+
+        <div class="glass-card mb-3">
+          <h3 style="margin-bottom: var(--space-xl);">Revenue by Category</h3>
+          <div class="css-chart" id="category-revenue-chart" style="height: 200px; padding-bottom: 30px;">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: var(--space-lg);">Top Selling Courses</h3>
+          <div id="top-courses-list" style="display:flex; flex-direction:column; gap: var(--space-sm);">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Tab -->
+      <div class="admin-tab-content" id="a-activity">
+        <h3 style="margin-bottom: var(--space-xl);">All Activity</h3>
+        <div style="display:flex; flex-direction:column; gap: var(--space-sm);" id="all-activity-list">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Admin tab switching
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-admin-tab]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const tabId = link.dataset.adminTab;
+
+          document.querySelectorAll('[data-admin-tab]').forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+
+          document.querySelectorAll('.admin-tab-content').forEach(tc => {
+            tc.classList.toggle('active', tc.id === tabId);
+          });
+
+          // Close sidebar on mobile
+          if (window.innerWidth <= 768) {
+            document.getElementById('admin-sidebar').classList.remove('open');
+          }
+        });
+      });
+
+      // Show sidebar toggle on mobile
+      function checkSidebarToggle() {
+        const btn = document.getElementById('sidebar-toggle');
+        if (btn) btn.style.display = window.innerWidth <= 768 ? 'inline-flex' : 'none';
+      }
+      checkSidebarToggle();
+      window.addEventListener('resize', checkSidebarToggle);
+
+      // Revenue chart
+      const revenueData = [
+        { label: 'Jan', value: 42000 }, { label: 'Feb', value: 38000 },
+        { label: 'Mar', value: 55000 }, { label: 'Apr', value: 48000 },
+        { label: 'May', value: 62000 }, { label: 'Jun', value: 58000 },
+        { label: 'Jul', value: 71000 }, { label: 'Aug', value: 68000 },
+        { label: 'Sep', value: 78000 }, { label: 'Oct', value: 82000 },
+        { label: 'Nov', value: 76000 }, { label: 'Dec', value: 84320 }
+      ];
+      const maxRev = Math.max(...revenueData.map(d => d.value));
+      document.getElementById('revenue-chart').innerHTML = revenueData.map(d => `
+        <div class="chart-bar" style="height: ${(d.value / maxRev) * 100}%;">
+          <span class="bar-value">$${(d.value / 1000).toFixed(0)}k</span>
+          <span class="bar-label">${d.label}</span>
+        </div>
+      `).join('');
+
+      // Category revenue chart
+      const catRevData = [
+        { label: 'Web Dev', value: 280000 }, { label: 'Data Sci', value: 220000 },
+        { label: 'Design', value: 150000 }, { label: 'Mobile', value: 90000 },
+        { label: 'Marketing', value: 75000 }, { label: 'Security', value: 45000 },
+        { label: 'Business', value: 38000 }, { label: 'Cloud', value: 52000 }
+      ];
+      const maxCatRev = Math.max(...catRevData.map(d => d.value));
+      document.getElementById('category-revenue-chart').innerHTML = catRevData.map(d => `
+        <div class="chart-bar" style="height: ${(d.value / maxCatRev) * 100}%;">
+          <span class="bar-value">$${(d.value / 1000).toFixed(0)}k</span>
+          <span class="bar-label">${d.label}</span>
+        </div>
+      `).join('');
+
+      // Recent activity
+      const activities = [
+        { icon: '&#128100;', text: 'New user <strong>Maria Garcia</strong> registered', time: '2 min ago', color: 'var(--primary-500)' },
+        { icon: '&#9989;', text: '<strong>James Wilson</strong> completed "Data Science with Python"', time: '15 min ago', color: 'var(--success)' },
+        { icon: '&#128176;', text: 'New purchase: <strong>Advanced JavaScript Patterns</strong> - $69.99', time: '32 min ago', color: 'var(--accent-500)' },
+        { icon: '&#128101;', text: '<strong>Sarah Chen</strong> updated her profile', time: '1 hour ago', color: 'var(--secondary-500)' },
+        { icon: '&#11088;', text: '<strong>Alex Rivera</strong> left a 5-star review on "Web Development Bootcamp"', time: '2 hours ago', color: 'var(--accent-500)' },
+        { icon: '&#128218;', text: 'New course published: <strong>Cloud Architecture with AWS</strong>', time: '3 hours ago', color: 'var(--primary-500)' },
+        { icon: '&#127891;', text: '<strong>Lisa Wang</strong> earned a certificate in Data Science', time: '4 hours ago', color: 'var(--success)' },
+        { icon: '&#128176;', text: 'New purchase: <strong>UI/UX Design Masterclass</strong> - $44.99', time: '5 hours ago', color: 'var(--accent-500)' },
+        { icon: '&#128100;', text: 'New user <strong>Thomas Berg</strong> registered', time: '6 hours ago', color: 'var(--primary-500)' },
+        { icon: '&#9989;', text: '<strong>Sophie Martin</strong> completed "3D Animation with Blender"', time: '7 hours ago', color: 'var(--success)' },
+        { icon: '&#11088;', text: '<strong>David Kim</strong> left a 5-star review on "Machine Learning Engineering"', time: '8 hours ago', color: 'var(--accent-500)' },
+        { icon: '&#128176;', text: 'New purchase: <strong>Cybersecurity Fundamentals</strong> - $54.99', time: '9 hours ago', color: 'var(--accent-500)' }
+      ];
+
+      function renderActivity(containerId, items) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = items.map(a => `
+          <div style="display:flex; align-items:center; gap: var(--space-md); padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-secondary); transition: background var(--transition-fast);" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='var(--bg-secondary)'">
+            <div style="width:36px; height:36px; border-radius:50%; background: ${a.color}15; color: ${a.color}; display:flex; align-items:center; justify-content:center; font-size:0.9rem; flex-shrink:0;">${a.icon}</div>
+            <div style="flex:1; font-size:0.88rem; color: var(--text-secondary);">${a.text}</div>
+            <div style="font-size:0.75rem; color: var(--text-tertiary); white-space:nowrap;">${a.time}</div>
+          </div>
+        `).join('');
+      }
+
+      renderActivity('recent-activity-preview', activities.slice(0, 5));
+      renderActivity('all-activity-list', activities);
+
+      // Users table
+      const users = [
+        { name: 'Alex Johnson', email: 'alex@example.com', avatar: 'https://picsum.photos/seed/user1/100/100.jpg', role: 'Student', courses: 4, joined: 'Jan 15, 2024', status: 'Active' },
+        { name: 'Maria Garcia', email: 'maria@example.com', avatar: 'https://picsum.photos/seed/user2/100/100.jpg', role: 'Student', courses: 7, joined: 'Feb 3, 2024', status: 'Active' },
+        { name: 'James Wilson', email: 'james@example.com', avatar: 'https://picsum.photos/seed/user3/100/100.jpg', role: 'Student', courses: 3, joined: 'Mar 12, 2024', status: 'Active' },
+        { name: 'Sarah Chen', email: 'sarah@example.com', avatar: 'https://picsum.photos/seed/inst1/100/100.jpg', role: 'Instructor', courses: 2, joined: 'Nov 20, 2023', status: 'Active' },
+        { name: 'Emily Zhang', email: 'emily@example.com', avatar: 'https://picsum.photos/seed/user4/100/100.jpg', role: 'Student', courses: 5, joined: 'Apr 8, 2024', status: 'Active' },
+        { name: 'David Kim', email: 'david@example.com', avatar: 'https://picsum.photos/seed/user5/100/100.jpg', role: 'Student', courses: 2, joined: 'May 22, 2024', status: 'Inactive' },
+        { name: 'Dr. Michael Roberts', email: 'michael@example.com', avatar: 'https://picsum.photos/seed/inst2/100/100.jpg', role: 'Instructor', courses: 2, joined: 'Oct 5, 2023', status: 'Active' },
+        { name: 'Priya Sharma', email: 'priya@example.com', avatar: 'https://picsum.photos/seed/user6/100/100.jpg', role: 'Student', courses: 6, joined: 'Jun 14, 2024', status: 'Active' }
+      ];
+
+      document.getElementById('users-table-body').innerHTML = users.map(u => `
+        <tr>
+          <td>
+            <div class="user-cell">
+              <img src="${u.avatar}" alt="${u.name}" loading="lazy">
+              <div>
+                <div class="user-name">${u.name}</div>
+                <div class="user-email">${u.email}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge ${u.role === 'Instructor' ? 'badge-primary' : 'badge-success'}">${u.role}</span></td>
+          <td>${u.courses}</td>
+          <td>${u.joined}</td>
+          <td><span class="badge ${u.status === 'Active' ? 'badge-success' : 'badge-warning'}">${u.status}</span></td>
+          <td>
+            <button class="btn btn-ghost btn-sm" onclick="Toast.show('Edit User','User edit form coming soon.','info')">Edit</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // User search
+      const userSearch = document.getElementById('user-search');
+      if (userSearch) {
+        userSearch.addEventListener('input', () => {
+          const q = userSearch.value.toLowerCase();
+          const filtered = users.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+          document.getElementById('users-table-body').innerHTML = filtered.map(u => `
+            <tr>
+              <td><div class="user-cell"><img src="${u.avatar}" alt="${u.name}" loading="lazy"><div><div class="user-name">${u.name}</div><div class="user-email">${u.email}</div></div></div></td>
+              <td><span class="badge ${u.role === 'Instructor' ? 'badge-primary' : 'badge-success'}">${u.role}</span></td>
+              <td>${u.courses}</td>
+              <td>${u.joined}</td>
+              <td><span class="badge ${u.status === 'Active' ? 'badge-success' : 'badge-warning'}">${u.status}</span></td>
+              <td><button class="btn btn-ghost btn-sm" onclick="Toast.show('Edit User','User edit form coming soon.','info')">Edit</button></td>
+            </tr>
+          `).join('');
+        });
+      }
+
+      // Courses table
+      document.getElementById('courses-table-body').innerHTML = CoursesData.slice(0, 8).map(c => {
+        const revenue = Math.round(c.students * c.price * 0.7);
+        return `
+          <tr>
+            <td>
+              <div class="user-cell">
+                <img src="${c.image}" alt="${c.title}" style="width:48px; height:32px; border-radius: var(--radius-sm); object-fit:cover;" loading="lazy">
+                <div>
+                  <div class="user-name" style="max-width:250px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.title}</div>
+                  <div class="user-email">${c.instructor}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-primary">${c.category}</span></td>
+            <td>${c.students.toLocaleString()}</td>
+            <td><span style="color: var(--accent-500); font-weight: 700;">&#9733; ${c.rating}</span></td>
+            <td style="font-weight: 600;">$${(revenue / 1000).toFixed(1)}k</td>
+            <td><span class="badge badge-success">Published</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Top selling courses
+      const topSelling = [...CoursesData].sort((a, b) => (b.students * b.price) - (a.students * a.price)).slice(0, 5);
+      document.getElementById('top-courses-list').innerHTML = topSelling.map((c, i) => {
+        const rev = Math.round(c.students * c.price * 0.7);
+        return `
+          <div style="display:flex; align-items:center; gap: var(--space-lg); padding: var(--space-md); border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-secondary);">
+            <span style="font-size: 1.2rem; font-weight: 900; color: var(--text-tertiary); width: 30px; text-align:center;">#${i + 1}</span>
+            <img src="${c.image}" alt="${c.title}" style="width:60px; height:40px; border-radius: var(--radius-sm); object-fit:cover;" loading="lazy">
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight: 600; font-size: 0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.title}</div>
+              <div style="font-size: 0.78rem; color: var(--text-tertiary);">${c.students.toLocaleString()} students</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight: 800; color: var(--success);">$${(rev / 1000).toFixed(1)}k</div>
+              <div style="font-size: 0.75rem; color: var(--text-tertiary);">revenue</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Animate chart bars on view
+      const chartObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.chart-bar').forEach((bar, i) => {
+              const targetHeight = bar.style.height;
+              bar.style.height = '0%';
+              setTimeout(() => { bar.style.height = targetHeight; }, i * 60);
+            });
+            chartObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('.css-chart').forEach(chart => chartObserver.observe(chart));
+    });
+
+    // Admin tab content style (hide non-active)
+    document.head.insertAdjacentHTML('beforeend', '<style>.admin-tab-content { display: none; } .admin-tab-content.active { display: block; animation: fadeIn 0.3s ease; }</style>');
+  </script>
+</body>
+</html>

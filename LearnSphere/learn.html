@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch course videos and track your learning progress on LearnSphere.">
+  <title>Learn - LearnSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dark.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">L</span>
+        LearnSphere
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">&#9790;</button>
+        <div class="hamburger" aria-label="Menu" role="button" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="profile.html">Profile</a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="page-top-padding" style="padding-bottom: var(--space-3xl);">
+    <div class="container">
+      <!-- Course Title Bar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-md);">
+        <div>
+          <a href="course-details.html" id="back-to-course" style="font-size: 0.82rem; color: var(--text-tertiary); display:inline-flex; align-items:center; gap:4px; margin-bottom:4px;">&#8249; Back to Course</a>
+          <h2 id="learn-course-title" style="font-size: 1.3rem;"></h2>
+        </div>
+        <div style="display:flex; align-items:center; gap: var(--space-md);">
+          <span id="learn-progress-text" style="font-size: 0.85rem; color: var(--text-tertiary);"></span>
+          <button class="btn btn-secondary btn-sm" id="download-resources-btn" onclick="Toast.show('Download','Resources downloaded successfully!','success')">&#11015; Resources</button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="progress-bar progress-bar-lg mb-2" style="margin-bottom: var(--space-xl);">
+        <div class="progress-fill" id="learn-progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <!-- Learn Layout -->
+      <div class="learn-layout" style="display: flex; gap: var(--space-xl);">
+        <!-- Video Player Area -->
+        <div style="flex: 1; min-width: 0;">
+          <div class="video-player" id="video-player" onclick="Toast.show('Playing','Video playback simulation started.','info')">
+            <div class="play-button">&#9654;</div>
+            <div class="video-title" id="video-title">Select a lesson to begin</div>
+          </div>
+
+          <!-- Lesson Controls -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top: var(--space-lg); flex-wrap: wrap; gap: var(--space-md);">
+            <button class="btn btn-secondary" id="prev-lesson-btn" onclick="navigateLesson(-1)">&#8249; Previous</button>
+            <button class="btn btn-primary" id="mark-complete-btn" onclick="markCurrentComplete()">&#10003; Mark Complete</button>
+            <button class="btn btn-secondary" id="next-lesson-btn" onclick="navigateLesson(1)">Next &#8250;</button>
+          </div>
+
+          <!-- Notes Section -->
+          <div class="glass-card mt-2" style="padding: var(--space-xl);">
+            <h4 style="margin-bottom: var(--space-md);">&#128221; Notes</h4>
+            <textarea id="lesson-notes" class="form-input" rows="5" placeholder="Take notes for this lesson..." style="resize: vertical; min-height: 100px;"></textarea>
+            <div style="display:flex; justify-content:flex-end; margin-top: var(--space-md);">
+              <button class="btn btn-primary btn-sm" onclick="saveLessonNotes()">Save Notes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Sidebar -->
+        <div style="width: 360px; flex-shrink: 0;">
+          <div class="lesson-sidebar">
+            <div class="lesson-sidebar-header">
+              <span>Course Content</span>
+              <span id="sidebar-lesson-count" style="font-size: 0.82rem; color: var(--text-tertiary); font-weight: 400;"></span>
+            </div>
+            <div class="lesson-list" id="lesson-list">
+              <!-- Generated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let learnCourseId = null;
+    let currentLessonIdx = 0;
+
+    function loadLesson(idx) {
+      const course = CoursesData.find(c => c.id === learnCourseId);
+      if (!course || idx < 0 || idx >= course.lessons.length) return;
+
+      currentLessonIdx = idx;
+      const lesson = course.lessons[idx];
+
+      document.getElementById('video-title').textContent = lesson.title;
+      document.getElementById('back-to-course').href = `course-details.html?id=${learnCourseId}`;
+
+      // Update sidebar active state
+      document.querySelectorAll('.lesson-item').forEach((item, i) => {
+        item.classList.toggle('active', i === idx);
+      });
+
+      // Update notes
+      const notes = Storage.getNotes(learnCourseId, idx);
+      document.getElementById('lesson-notes').value = notes;
+
+      // Update nav buttons
+      document.getElementById('prev-lesson-btn').disabled = idx === 0;
+      document.getElementById('next-lesson-btn').disabled = idx === course.lessons.length - 1;
+
+      // Update mark complete button
+      const isComplete = Storage.isLessonComplete(learnCourseId, idx);
+      const btn = document.getElementById('mark-complete-btn');
+      btn.innerHTML = isComplete ? '&#10003; Completed (Undo)' : '&#10003; Mark Complete';
+      btn.className = isComplete ? 'btn btn-secondary' : 'btn btn-primary';
+
+      // Scroll active lesson into view
+      const activeItem = document.querySelector('.lesson-item.active');
+      if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      updateProgress();
+    }
+
+    function markCurrentComplete() {
+      const completed = Storage.markLessonComplete(learnCourseId, currentLessonIdx);
+      const isNowComplete = completed;
+
+      // Update sidebar checkmark
+      const items = document.querySelectorAll('.lesson-item');
+      if (items[currentLessonIdx]) {
+        items[currentLessonIdx].classList.toggle('completed', isNowComplete);
+        const check = items[currentLessonIdx].querySelector('.lesson-check');
+        if (isNowComplete) {
+          check.innerHTML = '&#10003;';
+        } else {
+          check.innerHTML = '';
+        }
+      }
+
+      // Update button
+      const btn = document.getElementById('mark-complete-btn');
+      btn.innerHTML = isNowComplete ? '&#10003; Completed (Undo)' : '&#10003; Mark Complete';
+      btn.className = isNowComplete ? 'btn btn-secondary' : 'btn btn-primary';
+
+      Toast.show(
+        isNowComplete ? 'Lesson Complete' : 'Lesson Unmarked',
+        isNowComplete ? 'Great progress! Keep going.' : 'Lesson marked as incomplete.',
+        isNowComplete ? 'success' : 'info'
+      );
+
+      updateProgress();
+    }
+
+    function navigateLesson(direction) {
+      const course = CoursesData.find(c => c.id === learnCourseId);
+      if (!course) return;
+      const newIdx = currentLessonIdx + direction;
+      if (newIdx >= 0 && newIdx < course.lessons.length) {
+        loadLesson(newIdx);
+      }
+    }
+
+    function updateProgress() {
+      const progress = Storage.getCourseProgress(learnCourseId);
+      document.getElementById('learn-progress-bar').style.width = progress + '%';
+      document.getElementById('learn-progress-text').textContent = `${progress}% complete`;
+
+      // Check if course is 100% and award certificate
+      if (progress === 100) {
+        const user = Storage.getUser();
+        if (!user.certificates.includes(learnCourseId)) {
+          user.certificates.push(learnCourseId);
+          if (!user.achievements.includes('first_cert')) {
+            user.achievements.push('first_cert');
+          }
+          Storage.saveUser(user);
+          Toast.show('Congratulations!', 'You earned a certificate for completing this course!', 'success');
+        }
+      }
+    }
+
+    function saveLessonNotes() {
+      const text = document.getElementById('lesson-notes').value;
+      Storage.saveNotes(learnCourseId, currentLessonIdx, text);
+      Toast.show('Notes Saved', 'Your notes have been saved.', 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const courseId = parseInt(params.get('id')) || 1;
+      learnCourseId = courseId;
+
+      const course = CoursesData.find(c => c.id === courseId);
+      if (!course) { window.location.href = 'courses.html'; return; }
+
+      // Check enrollment
+      const user = Storage.getUser();
+      if (!user.enrolledCourses.includes(courseId)) {
+        // Auto-enroll
+        user.enrolledCourses.push(courseId);
+        user.completedLessons[courseId] = [];
+        Storage.saveUser(user);
+      }
+
+      document.title = `${course.title} - LearnSphere`;
+      document.getElementById('learn-course-title').textContent = course.title;
+      document.getElementById('sidebar-lesson-count').textContent = `${course.lessons.length} lessons`;
+
+      // Render lesson list
+      const completedLessons = user.completedLessons[courseId] || [];
+      const nextLessonIdx = completedLessons.length;
+
+      document.getElementById('lesson-list').innerHTML = course.lessons.map((lesson, i) => {
+        const isComplete = completedLessons.includes(i);
+        return `
+          <div class="lesson-item ${isComplete ? 'completed' : ''} ${i === nextLessonIdx ? 'active' : ''}" onclick="loadLesson(${i})">
+            <div class="lesson-check">${isComplete ? '&#10003;' : ''}</div>
+            <div class="lesson-info">
+              <div class="lesson-title">${lesson.title}</div>
+              <div class="lesson-duration">${lesson.duration}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Load the next uncompleted lesson
+      loadLesson(nextLessonIdx < course.lessons.length ? nextLessonIdx : 0);
+    });
+  </script>
+</body>
+</html>

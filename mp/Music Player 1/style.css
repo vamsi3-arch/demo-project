@@ -1,0 +1,783 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+html,body{
+    height:100%;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    transition:.3s;
+    overflow:hidden;
+}
+
+/* ==========================
+   LIGHT THEME
+========================== */
+
+body.light{
+
+    background:#f4f6fb;
+    color:#222;
+
+}
+
+body.light .sidebar{
+
+    background:#ffffff;
+
+}
+
+body.light .player{
+
+    background:#eef2ff;
+
+}
+
+body.light .card{
+
+    background:white;
+
+}
+
+body.light input{
+
+    color:#222;
+
+}
+
+body.light #playlist li:hover{
+
+    background:#e4e8ff;
+
+}
+
+/* ==========================
+   LAYOUT
+========================== */
+
+.container{
+
+    display:grid;
+
+    grid-template-columns:320px 1fr;
+
+    height:100vh;
+
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+
+    background:#111827;
+
+    padding:25px;
+
+    overflow-y:auto;
+
+    border-right:1px solid rgba(255,255,255,.05);
+
+}
+
+.sidebar::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+    background:#555;
+
+    border-radius:20px;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:30px;
+
+}
+
+.logo i{
+
+    font-size:28px;
+
+    color:#00d4ff;
+
+}
+
+.logo h2{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+/* ==========================
+SEARCH
+========================== */
+
+.search-box{
+
+    display:flex;
+
+    align-items:center;
+
+    background:#1f2937;
+
+    border-radius:40px;
+
+    padding:12px 18px;
+
+    margin-bottom:25px;
+
+}
+
+body.light .search-box{
+
+    background:#f2f2f2;
+
+}
+
+.search-box i{
+
+    margin-right:10px;
+
+    opacity:.7;
+
+}
+
+.search-box input{
+
+    background:none;
+
+    border:none;
+
+    outline:none;
+
+    color:white;
+
+    width:100%;
+
+    font-size:15px;
+
+}
+
+body.light .search-box input{
+
+    color:#222;
+
+}
+
+/* ==========================
+PLAYLIST
+========================== */
+
+#playlist{
+
+    list-style:none;
+
+}
+
+#playlist li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    margin-bottom:8px;
+
+    transition:.25s;
+
+}
+
+#playlist li:hover{
+
+    background:#1f2937;
+
+}
+
+#playlist li.active{
+
+    background:#2563eb;
+
+}
+
+#playlist img{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:10px;
+
+    object-fit:cover;
+
+}
+
+.song-info{
+
+    flex:1;
+
+}
+
+.song-info h4{
+
+    font-size:15px;
+
+    margin-bottom:5px;
+
+}
+
+.song-info p{
+
+    font-size:12px;
+
+    opacity:.7;
+
+}
+
+/* ==========================
+PLAYER
+========================== */
+
+.player{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+    padding:35px;
+
+    background:#0b1220;
+
+    overflow-y:auto;
+
+}
+
+/* ==========================
+TOP BAR
+========================== */
+
+.top-bar{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-bottom:20px;
+
+}
+
+.top-bar button{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    transition:.3s;
+
+}
+
+.top-bar button:hover{
+
+    transform:rotate(180deg);
+
+    background:#1d4ed8;
+
+}
+
+/* ==========================================
+   PLAYER AREA
+========================================== */
+
+.album {
+    width: 320px;
+    height: 320px;
+    margin: 10px auto 30px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    position: relative;
+}
+
+.album img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.album img.playing {
+    animation: rotateAlbum 12s linear infinite;
+}
+
+@keyframes rotateAlbum {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.player h1 {
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+.player h3 {
+    color: #aaa;
+    margin-top: 8px;
+    font-weight: 400;
+}
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
+#progress {
+    width: 80%;
+    margin-top: 30px;
+    appearance: none;
+    height: 8px;
+    border-radius: 20px;
+    background: #2b3445;
+    cursor: pointer;
+}
+
+#progress::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #00b4ff;
+    cursor: pointer;
+}
+
+.time {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+/* ==========================================
+   CONTROLS
+========================================== */
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.controls button {
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: #1d4ed8;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    transition: .25s;
+}
+
+.controls button:hover {
+    transform: scale(1.1);
+}
+
+#play {
+    width: 75px;
+    height: 75px;
+    font-size: 28px;
+    background: #00b4ff;
+}
+
+/* ==========================================
+   EXTRA CONTROLS
+========================================== */
+
+.extras {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#favorite {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    background: crimson;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#volume {
+    width: 180px;
+    accent-color: #00b4ff;
+}
+
+/* ==========================================
+   LYRICS
+========================================== */
+
+.lyrics {
+    width: 80%;
+    margin-top: 40px;
+    background: rgba(255,255,255,.05);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.lyrics h2 {
+    margin-bottom: 15px;
+}
+
+#lyricsText {
+    height: 160px;
+    overflow-y: auto;
+    line-height: 2;
+    color: #ddd;
+}
+
+#lyricsText::-webkit-scrollbar {
+    width: 6px;
+}
+
+#lyricsText::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 20px;
+}
+
+/* ==========================================
+   VISUALIZER
+========================================== */
+
+#visualizer {
+    width: 85%;
+    height: 170px;
+    margin-top: 40px;
+    background: black;
+    border-radius: 20px;
+}
+
+/* ==========================================
+   GLASSMORPHISM EFFECTS
+========================================== */
+
+.player,
+.sidebar,
+.lyrics {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.controls button,
+#favorite,
+.top-bar button {
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.controls button:active,
+#favorite:active,
+.top-bar button:active {
+    transform: scale(.95);
+}
+
+/* ==========================================
+   HOVER EFFECTS
+========================================== */
+
+.album img:hover {
+    transform: scale(1.03);
+}
+
+#playlist li {
+    transition:
+        background .3s,
+        transform .25s;
+}
+
+#playlist li:hover {
+    transform: translateX(6px);
+}
+
+#playlist li.active {
+    border-left: 4px solid #00b4ff;
+}
+
+input[type="range"] {
+    cursor: pointer;
+}
+
+/* ==========================================
+   BUTTON COLORS
+========================================== */
+
+#shuffle.active,
+#repeat.active,
+#favorite.active {
+    background: #00b4ff;
+    color: white;
+}
+
+body.light #shuffle.active,
+body.light #repeat.active,
+body.light #favorite.active {
+    background: #2563eb;
+}
+
+/* ==========================================
+   LIGHT MODE
+========================================== */
+
+body.light .lyrics {
+    background: rgba(255,255,255,.7);
+}
+
+body.light #lyricsText {
+    color: #333;
+}
+
+body.light #progress {
+    background: #ddd;
+}
+
+body.light .controls button {
+    background: #2563eb;
+}
+
+body.light #play {
+    background: #0ea5e9;
+}
+
+body.light .time {
+    color: #666;
+}
+
+body.light .logo i {
+    color: #2563eb;
+}
+
+/* ==========================================
+   SCROLLBARS
+========================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 50px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width:1200px){
+
+.container{
+    grid-template-columns:260px 1fr;
+}
+
+.album{
+    width:280px;
+    height:280px;
+}
+
+}
+
+@media (max-width:900px){
+
+.container{
+    grid-template-columns:1fr;
+}
+
+.sidebar{
+    height:280px;
+}
+
+.player{
+    padding:20px;
+}
+
+.album{
+    width:240px;
+    height:240px;
+}
+
+#progress,
+.time,
+.extras,
+.lyrics,
+#visualizer{
+    width:95%;
+}
+
+}
+
+@media (max-width:600px){
+
+.player h1{
+    font-size:24px;
+}
+
+.player h3{
+    font-size:15px;
+}
+
+.controls{
+    gap:10px;
+}
+
+.controls button{
+    width:50px;
+    height:50px;
+    font-size:18px;
+}
+
+#play{
+    width:65px;
+    height:65px;
+    font-size:24px;
+}
+
+.volume{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+#volume{
+    width:100%;
+}
+
+.album{
+    width:200px;
+    height:200px;
+}
+
+.search-box{
+    padding:10px;
+}
+
+.logo h2{
+    font-size:22px;
+}
+
+}
+
+/* ==========================================
+   FADE ANIMATION
+========================================== */
+
+.fade-in{
+    animation:fade .4s ease;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* ==========================================
+   UTILITIES
+========================================== */
+
+.hidden{
+display:none;
+}
+
+.center{
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.round{
+border-radius:50%;
+}
+
+.shadow{
+box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.text-center{
+text-align:center;
+}

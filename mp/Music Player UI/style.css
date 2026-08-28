@@ -1,0 +1,84 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1f1f47;
+    font-family:Poppins,sans-serif;
+}
+
+.player{
+    width:360px;
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    padding:20px;
+    text-align:center;
+}
+
+.cover img{
+    width:100%;
+    border-radius:12px;
+}
+
+.info{
+    margin-top:15px;
+}
+
+.info .title{
+    font-size:20px;
+    font-weight:600;
+}
+
+.info .artist{
+    color:#777;
+    font-size:14px;
+}
+
+.progress{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:18px 0;
+}
+
+.progress input{
+    flex:1;
+    accent-color:#8c56f7;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+
+.controls button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:none;
+    cursor:pointer;
+    font-size:20px;
+    transition:.3s;
+}
+
+.controls button:hover{
+    background:#eee;
+}
+
+#play{
+    width:55px;
+    height:55px;
+    background:#8c56f7;
+    color:#fff;
+    font-size:24px;
+}

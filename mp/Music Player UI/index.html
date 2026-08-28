@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player">
+
+    <div class="cover">
+        <img src="cover.jpg" alt="Cover">
+    </div>
+
+    <div class="info">
+        <h3 class="title">Dreams</h3>
+        <p class="artist">Imagine Dragons</p>
+
+        <div class="progress">
+            <span class="current">1:28</span>
+
+            <input type="range"
+                   id="progress"
+                   value="35"
+                   min="0"
+                   max="100">
+
+            <span class="duration">3:45</span>
+        </div>
+
+        <div class="controls">
+            <button id="shuffle">🔀</button>
+            <button id="prev">⏮</button>
+            <button id="play">▶</button>
+            <button id="next">⏭</button>
+            <button id="repeat">🔁</button>
+        </div>
+    </div>
+
+    <audio id="audio" src="song.mp3"></audio>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
