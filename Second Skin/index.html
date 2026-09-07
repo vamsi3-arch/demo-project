@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Skin — Premium Fashion</title>
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem('ss-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="main">
+        <section class="hero container">
+            <div>
+                <p class="hero-eyebrow">New season · 480+ styles</p>
+                <h1>Clothes that feel like a <em>second&nbsp;skin</em>.</h1>
+                <p class="lead">Premium fabrics, honest prices and fits that just work — designed in-house, made to be lived in.</p>
+                <div class="row mt-3 wrap">
+                    <a class="btn btn-primary btn-lg" href="shop.html">Shop the collection</a>
+                    <a class="btn btn-outline btn-lg" href="shop.html?sale=1">View sale</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><b>480+</b><span class="tiny muted">Styles</span></div>
+                    <div class="stat"><b>15</b><span class="tiny muted">Categories</span></div>
+                    <div class="stat"><b>4.4★</b><span class="tiny muted">Avg. rating</span></div>
+                </div>
+            </div>
+            <div class="hero-collage" aria-hidden="true">
+                <div class="hero-tile" style="background:linear-gradient(135deg,#e8e2d6,#cfc6b4)">👕</div>
+                <div class="hero-tile" style="background:linear-gradient(160deg,#cfd8d3,#9db3a6)">👗</div>
+                <div class="hero-tile" style="background:linear-gradient(45deg,#e3d5cc,#c3a99a)">👟</div>
+                <div class="hero-tile" style="background:linear-gradient(20deg,#d6dde6,#9fb2c8)">👜</div>
+            </div>
+        </section>
+
+        <section class="section container">
+            <div class="section-head">
+                <h2>Shop by category</h2><a class="link-arrow" href="shop.html">View all →</a>
+            </div>
+            <div class="cat-grid" id="home-categories"></div>
+        </section>
+
+        <section class="section container">
+            <div class="section-head">
+                <h2>Trending now</h2><a class="link-arrow" href="shop.html">Shop all →</a>
+            </div>
+            <div class="product-grid" id="home-trending"></div>
+        </section>
+
+        <section class="promo container">
+            <div>
+                <h2>Mid-season sale — up to 45% off</h2>
+                <p class="small" style="opacity:.85">Hundreds of styles marked down. Ends Sunday.</p>
+            </div>
+            <a class="btn btn-invert btn-lg" href="shop.html?sale=1">Shop sale</a>
+        </section>
+
+        <section class="section container">
+            <div class="section-head">
+                <h2>New arrivals</h2><a class="link-arrow" href="shop.html">Shop all →</a>
+            </div>
+            <div class="product-grid" id="home-new"></div>
+        </section>
+
+        <section class="section container">
+            <div class="section-head">
+                <h2>Biggest markdowns</h2><a class="link-arrow" href="shop.html?sale=1">Shop sale →</a>
+            </div>
+            <div class="product-grid" id="home-deals"></div>
+        </section>
+
+        <section class="usp container">
+            <div class="usp-item">
+                <div>🚚</div><b>Free shipping</b>
+                <p class="tiny muted">On orders over ₹1,999</p>
+            </div>
+            <div class="usp-item">
+                <div>↩</div><b>15-day returns</b>
+                <p class="tiny muted">No questions asked</p>
+            </div>
+            <div class="usp-item">
+                <div>🔒</div><b>Secure payments</b>
+                <p class="tiny muted">UPI · Cards · Net Banking</p>
+            </div>
+            <div class="usp-item">
+                <div>💬</div><b>7-day support</b>
+                <p class="tiny muted">help@secondskin.test</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pages/home.js"></script>
+</body>
+
+</html>

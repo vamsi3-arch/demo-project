@@ -1,0 +1,237 @@
+:root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-2: #f2f0ea;
+    --text: #1b1a17;
+    --muted: #6e6b63;
+    --border: #e6e3da;
+    --accent: #1c5d4f;
+    --accent-soft: #e3efe9;
+    --on-accent: #ffffff;
+    --danger: #b3261e;
+    --danger-soft: #f8e7e5;
+    --success: #1e7d46;
+    --success-soft: #e5f2e9;
+    --star: #d98e04;
+
+    --shadow-sm: 0 1px 2px rgb(23 20 12 / 6%);
+    --shadow-md: 0 8px 24px rgb(23 20 12 / 12%);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --header-h: 64px;
+
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Playfair Display", Georgia, serif;
+}
+
+[data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1d1c19;
+    --surface-2: #262521;
+    --text: #eceade;
+    --muted: #a09c90;
+    --border: #2e2c26;
+    --accent: #63a68d;
+    --accent-soft: #24352d;
+    --on-accent: #10201a;
+    --danger: #e8716a;
+    --danger-soft: #3a2523;
+    --success: #6cc08a;
+    --success-soft: #213027;
+    --star: #e5a627;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 35%);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 45%);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+    padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+[hidden],
+.hidden {
+    display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+h2 {
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+h4 {
+    font-size: 1rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+    width: min(1180px, 100% - 40px);
+    margin-inline: auto;
+}
+
+.main {
+    min-height: 60vh;
+    padding-block: 32px 72px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.spacer {
+    flex: 1;
+}
+
+/* ---------- Utilities ---------- */
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: .86rem;
+}
+
+.tiny {
+    font-size: .78rem;
+}
+
+.center {
+    text-align: center;
+}
+
+.mt-1 {
+    margin-top: 8px;
+}
+
+.mt-2 {
+    margin-top: 16px;
+}
+
+.mt-3 {
+    margin-top: 24px;
+}
+
+.mb-1 {
+    margin-bottom: 8px;
+}
+
+.mb-2 {
+    margin-bottom: 16px;
+}
+
+.mb-3 {
+    margin-bottom: 24px;
+}
+
+.link {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.price-now {
+    font-weight: 700;
+}
+
+.price-old {
+    color: var(--muted);
+    text-decoration: line-through;
+    font-size: .85em;
+    margin-left: 6px;
+}
+
+.discount {
+    color: var(--success);
+    font-weight: 700;
+    font-size: .85em;
+    margin-left: 8px;
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: calc(100% - 32px);
+    }
+}
